@@ -1,0 +1,380 @@
+HIDEPROMPTER
+Windows Desktop Application Documentation
+Version: Draft v1.0
+
+==================================================
+
+PURPOSE AND OVERVIEW
+==================================================
+
+CamLine Teleprompter is a Windows desktop teleprompter application designed to place scrolling text directly beneath the webcam located at the top of the screen. This positioning minimizes eye movement and creates the appearance of direct eye contact with the camera while reading.
+
+The application focuses on:
+
+Natural eye-line alignment
+
+Smooth, precise scrolling
+
+Extensive customization
+
+Reliable always-on-top behavior
+
+Professional recording and video call usage
+
+Primary use cases include video recording, online meetings, interviews, presentations, live streams, and rehearsals.
+
+==================================================
+2. DESIGN PRINCIPLES
+
+Camera-first layout: prompt is aligned under the webcam
+
+Minimal distraction: clean, borderless UI options
+
+Full keyboard control via global hotkeys
+
+High customization without complexity
+
+Stable and predictable scrolling behavior
+
+==================================================
+3. TARGET PLATFORM
+
+Operating System:
+
+Windows 10 / Windows 11 (64-bit)
+
+Suggested UI Frameworks:
+
+WPF (.NET)
+
+WinUI 3
+
+Electron or Tauri (Windows-first)
+
+==================================================
+4. CORE FEATURES (MVP)
+
+4.1 Prompt Window
+
+Dockable under top-of-screen webcam
+
+Adjustable width and height
+
+Single-line or multi-line display modes
+
+Camera offset configuration (center / left / right / custom pixel offset)
+
+Adjustable padding and margins
+
+Optional focus band highlighting the reading zone
+
+4.2 Script Editor
+
+Built-in text editor
+
+Paste or write scripts
+
+Marker/bookmark support
+
+Autosave drafts
+
+Basic search functionality
+
+Import/export TXT (minimum requirement)
+
+4.3 Playback Controls
+
+Play, pause, stop
+
+Adjustable scroll speed
+
+Speed units:
+
+Words per minute (WPM)
+
+Pixels per second
+
+Start from:
+
+Beginning
+
+Cursor position
+
+Bookmark
+
+Optional looping between markers
+
+4.4 Text Appearance
+
+Font family selection
+
+Font size
+
+Line height
+
+Text color
+
+Background color
+
+Background opacity
+
+Highlight current line (optional)
+
+Text alignment (left, center, right)
+
+4.5 Window Behavior
+
+Always-on-top toggle
+
+Borderless window mode
+
+Resizable and movable
+
+Multi-monitor support
+
+Position presets
+
+Snap-to-edge behavior
+
+4.6 Global Hotkeys
+(Default, customizable)
+
+Play / Pause: F9
+
+Speed Up: F10
+
+Slow Down: F11
+
+Increase Font Size: Ctrl +
+
+Decrease Font Size: Ctrl -
+
+Toggle Always-On-Top: Ctrl + Shift + T
+
+Toggle Click-Through: Ctrl + Shift + C
+
+Next Marker: Alt + Down
+
+Previous Marker: Alt + Up
+
+==================================================
+5. ADVANCED FEATURES (POST-MVP)
+
+5.1 Click-Through Mode
+
+Window ignores mouse input
+
+Interaction via hotkeys only
+
+Visual indicator when active
+
+5.2 Speech-Paced Scrolling
+
+Optional microphone-based pace detection
+
+Manual override always available
+
+Local-only audio processing
+
+5.3 Timers and Indicators
+
+Countdown before playback
+
+Elapsed time
+
+Estimated remaining time
+
+5.4 Profiles and Presets
+
+Saved layout and appearance profiles
+
+One-click switching
+
+Separate profiles for calls and recording
+
+5.5 Mirroring
+
+Horizontal and vertical text flipping options
+
+==================================================
+6. DEFAULT USER FLOW
+
+Launch application
+
+Select monitor
+
+Configure camera position
+
+Paste or write script
+
+Press Play (F9)
+
+Adjust speed or font size live via hotkeys
+
+==================================================
+7. SETTINGS REFERENCE
+
+Playback Settings:
+
+scrollSpeedMode: WPM or PixelsPerSecond
+
+wpm: integer
+
+pixelsPerSecond: float
+
+smoothScrolling: true/false
+
+startFrom: Top, Cursor, Bookmark
+
+loopEnabled: true/false
+
+Appearance Settings:
+
+fontFamily
+
+fontSize
+
+lineHeight
+
+textColor (RGBA)
+
+backgroundColor (RGBA)
+
+backgroundOpacity
+
+focusBandEnabled
+
+focusBandIntensity
+
+textAlignment
+
+Window Settings:
+
+monitorId
+
+windowX, windowY
+
+windowWidth, windowHeight
+
+dockMode: None, Top, UnderCamera
+
+cameraXOffset
+
+cameraTopMargin
+
+alwaysOnTop
+
+borderless
+
+clickThrough
+
+Controls:
+
+hotkey mappings
+
+mouse wheel behavior
+
+==================================================
+8. PERFORMANCE REQUIREMENTS
+
+Smooth scrolling at 60 FPS
+
+Low CPU usage during playback
+
+Cached text layout to avoid reflows
+
+DPI scaling support (125%–200%)
+
+==================================================
+9. RELIABILITY REQUIREMENTS
+
+Autosave scripts and settings
+
+Restore last session on startup (optional)
+
+Graceful handling of hotkey conflicts
+
+==================================================
+10. ACCESSIBILITY
+
+Keyboard-only operation
+
+High-contrast color options
+
+Large font presets
+
+==================================================
+11. SYSTEM ARCHITECTURE
+
+Core Components:
+
+UI Layer (editor, prompt, settings)
+
+Playback Engine
+
+Layout Engine
+
+Window Manager
+
+Hotkey Service
+
+Persistence Layer
+
+Data Flow:
+Script text -> Layout engine -> Playback engine -> Renderer -> Window manager
+
+==================================================
+12. DATA STORAGE
+
+Settings stored in JSON
+
+Scripts stored as local text files
+
+Optional portable mode (config near executable)
+
+==================================================
+13. SECURITY AND PRIVACY
+
+No cloud dependency
+
+No data leaves the device
+
+Microphone access optional and explicit
+
+==================================================
+14. TESTING STRATEGY
+
+Unit tests for scrolling logic and markers
+
+Integration tests for window behavior and hotkeys
+
+Manual testing with video conferencing software
+
+DPI and multi-monitor testing
+
+==================================================
+15. ACCEPTANCE CRITERIA (MVP)
+
+The MVP is complete when:
+
+Prompt docks under webcam reliably
+
+Smooth adjustable scrolling works
+
+Font, size, colors, and opacity are configurable
+
+Window position and size persist
+
+Global hotkeys function consistently
+
+Always-on-top works across common applications
+
+==================================================
+16. ROADMAP
+
+v0.1: Core editor and scrolling prompt
+v0.2: Under-camera docking and hotkeys
+v1.0: Click-through mode and profiles
+v1.1+: Speech-paced scrolling and remote control
+
+==================================================

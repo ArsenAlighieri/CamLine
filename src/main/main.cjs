@@ -138,6 +138,7 @@ function createControlWindow() {
         ? 'http://localhost:5173'
         : `file://${path.join(__dirname, '../../dist/index.html')}`;
 
+    controlWindow.maximize();
     controlWindow.loadURL(startUrl);
 
     controlWindow.on('closed', () => {
