@@ -1,0 +1,383 @@
+:root {
+  --bg-0: #0b0f17;
+  --bg-1: #111827;
+  --bg-2: #0f1a2b;
+  --panel: rgba(20, 28, 45, 0.92);
+  --panel-strong: rgba(14, 20, 34, 0.98);
+  --border: rgba(255, 255, 255, 0.08);
+  --text-0: #e5e7eb;
+  --text-1: #9aa4b2;
+  --accent: #f97316;
+  --accent-2: #22d3ee;
+  --danger: #ef4444;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+  --radius: 14px;
+  --radius-sm: 10px;
+  font-family: "Bahnschrift", "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  color: var(--text-0);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(1200px 700px at 10% -20%, rgba(34, 211, 238, 0.2), transparent),
+    radial-gradient(900px 600px at 120% 10%, rgba(249, 115, 22, 0.16), transparent),
+    linear-gradient(180deg, var(--bg-1), var(--bg-0));
+}
+
+#root {
+  width: 100%;
+  height: 100vh;
+}
+
+.app-root {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: transparent;
+}
+
+.app-header {
+  height: 72px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--panel);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(12px);
+}
+
+.app-title {
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--accent-2);
+}
+
+.app-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chip {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  color: var(--text-1);
+}
+
+.button {
+  border: none;
+  cursor: pointer;
+  padding: 10px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+.button:active {
+  transform: translateY(1px);
+}
+
+.button-primary {
+  background: linear-gradient(135deg, var(--accent), #fb923c);
+  color: #0b0f17;
+  box-shadow: 0 12px 24px rgba(249, 115, 22, 0.24);
+}
+
+.button-danger {
+  background: linear-gradient(135deg, var(--danger), #f87171);
+  color: #0b0f17;
+}
+
+.button-ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-0);
+}
+
+.app-main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* 50/50 Split */
+  gap: 0;
+  min-height: 0;
+}
+
+.sidebar {
+  background: var(--panel-strong);
+  border-right: 1px solid var(--border);
+  padding: 24px;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  /* Grid of settings */
+  gap: 20px;
+  align-content: start;
+  /* Hide content when collapsed */
+  min-width: 0;
+  /* Allow grid track to shrink to 0 */
+}
+
+/* Make section title span full width */
+.section-title {
+  grid-column: 1 / -1;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-1);
+  margin: 10px 0;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+}
+
+/* ensure section-title is handled in the sidebar grid block above */
+
+.field {
+  margin-bottom: 0;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.field-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text-1);
+  margin-bottom: 6px;
+}
+
+.field-input,
+.field-select {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  color: var(--text-0);
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+
+.field-select option {
+  background-color: var(--bg-1);
+  color: var(--text-0);
+}
+
+.range {
+  width: 100%;
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text-0);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  cursor: pointer;
+  transition: background 120ms;
+}
+
+.toggle:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.toggle input {
+  accent-color: var(--accent-2);
+}
+
+.bookmark-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 10px;
+  margin-bottom: 0;
+}
+
+.editor {
+  position: relative;
+  height: 100%;
+  padding: 24px;
+}
+
+.editor-textarea {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  padding: 20px;
+  background: rgba(8, 12, 20, 0.75);
+  color: var(--text-0);
+  font-size: 18px;
+  line-height: 1.6;
+  box-shadow: var(--shadow);
+}
+
+.editor-textarea:focus {
+  outline: 2px solid rgba(34, 211, 238, 0.35);
+}
+
+.prompter-root {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  /* This might need to be visible if we want shadow? No, root clips to window. Wrapper margin allows shadow. */
+  border-radius: 0;
+  background: transparent;
+  /* Root is transparent */
+}
+
+/* Wrapper that holds the shape and shadow */
+.prompter-notch-wrapper {
+  margin: 0 30px 30px 30px;
+  /* Space for shadow */
+  height: calc(100% - 30px);
+  position: relative;
+  overflow: hidden;
+  /*  Clip content to notch shape */
+  border-radius: 0 0 40px 40px;
+  box-shadow:
+    0 5px 20px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  /* Top glass shine */
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  /* Stronger top light */
+  /* Background color set via inline style */
+}
+
+.prompter-clickthrough .prompter-notch-wrapper {
+  outline: 2px dashed rgba(255, 255, 255, 0.4);
+}
+
+.prompter-drag {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 26px;
+  background: rgba(255, 255, 255, 0.08);
+  opacity: 0;
+  transition: opacity 120ms ease;
+  cursor: move;
+  z-index: 10;
+  -webkit-app-region: drag;
+}
+
+.prompter-root:hover .prompter-drag {
+  opacity: 1;
+}
+
+.prompter-focus {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 70px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.prompter-scroll {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  padding: 0 24px;
+}
+
+.prompter-content {
+  padding: 45vh 0;
+  min-height: 180vh;
+  font-weight: 700;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.prompter-text {
+  white-space: pre-wrap;
+}
+
+.prompter-measure {
+  position: absolute;
+  top: 0;
+  left: -9999px;
+  white-space: pre-wrap;
+  font-weight: 700;
+}
+
+.prompter-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.55), transparent 20%),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.5), transparent 20%);
+}
+
+.prompter-glass {
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  pointer-events: none;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  z-index: 1;
+  background: radial-gradient(600px 200px at 20% 10%, rgba(255, 255, 255, 0.22), transparent),
+    radial-gradient(500px 200px at 80% 0%, rgba(255, 255, 255, 0.12), transparent);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.25);
+}
+
+@media (max-width: 900px) {
+  .app-main {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+}
